@@ -31,3 +31,10 @@ jobs:
 
       - name: Build app
         run: npm run build
+
+      - name: Upload the built of the app
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
